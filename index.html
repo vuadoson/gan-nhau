@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fb">
+  <meta name="description" content="Góc kết nối để gặp bạn mới, trò chuyện và cùng tham gia các buổi gặp mặt.">
+  <title>Gần nhau — Kết nối bạn bè</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Điều hướng chính">
+      <a class="brand" href="#view-home" aria-label="Gần nhau, trang chủ">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+        <span>gần nhau<span class="brand-period">.</span></span>
+      </a>
+
+      <div class="sidebar-profile">
+        <div class="avatar avatar-self" id="sidebarAvatar">?</div>
+        <div class="profile-copy">
+          <strong id="sidebarName">Khách ghé thăm</strong>
+          <span id="sidebarStatus">Bản xem trước</span>
+        </div>
+        <span class="online-dot" title="Đang trực tuyến"></span>
+      </div>
+
+      <p class="nav-label">KHÔNG GIAN CỦA BẠN</p>
+      <nav class="main-nav">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span><span>Trang chủ</span></button>
+        <button class="nav-item" data-view="friends"><span class="nav-icon">♧</span><span>Bạn bè</span><span class="nav-count">4</span></button>
+        <button class="nav-item" data-view="messages"><span class="nav-icon">▤</span><span>Tin nhắn</span><span class="nav-badge">2</span></button>
+        <button class="nav-item" data-view="calls"><span class="nav-icon">◉</span><span>Cuộc gọi</span></button>
+        <button class="nav-item" data-view="meetings"><span class="nav-icon">▦</span><span>Hội họp</span></button>
+        <button class="nav-item" data-view="news"><span class="nav-icon">◷</span><span>Bản tin</span></button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-invite">
+        <div class="invite-orbit" aria-hidden="true">✦</div>
+        <strong>Một cuộc trò chuyện mới?</strong>
+        <p>Mời bạn bè tham gia không gian của bạn.</p>
+        <button class="text-button" id="inviteButton">Sao chép lời mời <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="sidebar-bottom">
+        <span class="safe-icon" aria-hidden="true">✳</span>
+        <span>Chia sẻ an toàn, tôn trọng nhau</span>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+          <strong>gần nhau<span class="brand-period">.</span></strong>
+        </div>
+        <div class="search-wrap">
+          <span aria-hidden="true">⌕</span>
+          <input id="globalSearch" type="search" placeholder="Tìm bạn bè, nhóm, bản tin..." aria-label="Tìm kiếm">
+          <kbd>⌘ K</kbd>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button notification-button" aria-label="Thông báo" title="Thông báo">♢<span class="notification-dot"></span></button>
+          <button class="button button-primary button-small" id="signupButton"><span aria-hidden="true">＋</span> Tham gia</button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="view view-active" id="view-home" aria-labelledby="homeHeading">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow">CHỦ NHẬT, 27 THÁNG 12</p>
+              <h1 id="homeHeading">Chào bạn, <span id="greetingName">người mới</span> <span class="wave">✦</span></h1>
+              <p class="lead">Một lời chào nhỏ có thể mở đầu cho một kết nối đẹp.</p>
+            </div>
+            <button class="button button-soft" data-open-meeting><span aria-hidden="true">▦</span> Tạo buổi gặp</button>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-copy">
+              <span class="hero-kicker"><span class="sparkle">✦</span> KHÔNG GIAN CỦA MỌI NGƯỜI</span>
+              <h2>Gần nhau hơn,<br>theo cách của bạn.</h2>
+              <p>Kết bạn, chia sẻ điều hay và hẹn nhau trò chuyện trong một nơi thân thiện.</p>
+              <button class="button button-white" id="heroJoinButton">Tạo hồ sơ miễn phí <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="hero-sun"></div>
+              <div class="hero-bubble bubble-one"><span class="mini-avatar mini-peach">A</span><span>Chào ngày mới!</span></div>
+              <div class="hero-bubble bubble-two"><span class="mini-avatar mini-lilac">M</span><span>Hẹn gặp nhé ✨</span></div>
+              <div class="hero-person person-one"><span class="person-head"></span><span class="person-body"></span></div>
+              <div class="hero-person person-two"><span class="person-head"></span><span class="person-body"></span></div>
+              <div class="hero-doodle">♡</div>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <div><p class="eyebrow">KẾT NỐI CỦA BẠN</p><h2>Hôm nay có gì mới?</h2></div>
+            <button class="link-button" data-view-link="news">Mở bản tin <span aria-hidden="true">→</span></button>
+          </div>
+
+          <div class="home-grid">
+            <div class="feed-column">
+              <article class="composer card">
+                <div class="avatar avatar-self" id="composerAvatar">?</div>
+                <div class="composer-main">
+                  <textarea id="postText" rows="2" placeholder="Bạn muốn chia sẻ điều gì?" aria-label="Nội dung bản tin"></textarea>
+                  <div class="composer-footer">
+                    <label class="visibility-select"><span aria-hidden="true">◉</span><select id="postVisibility" aria-label="Đối tượng xem"><option value="public">Mọi người</option><option value="friends">Bạn bè</option></select><span aria-hidden="true">⌄</span></label>
+                    <button class="button button-primary button-small" id="publishPost">Đăng bản tin</button>
+                  </div>
+                </div>
+              </article>
+              <div class="feed-controls">
+                <div class="segmented" role="group" aria-label="Lọc bản tin">
+                  <button class="segment active" data-feed-scope="public">Chung <span>◉</span></button>
+                  <button class="segment" data-feed-scope="friends">Riêng tư <span>♧</span></button>
+                </div>
+                <button class="icon-button filter-button" aria-label="Tùy chọn bản tin" title="Tùy chọn">☷</button>
+              </div>
+              <div id="homeFeed" class="post-list" aria-live="polite"></div>
+              <button class="button button-quiet full-width" data-view-link="news">Xem toàn bộ bản tin <span aria-hidden="true">→</span></button>
+            </div>
+
+            <aside class="right-rail">
+              <section class="card friends-card">
+                <div class="card-heading"><div><h3>Bạn bè đang online</h3><p>Rảnh để trò chuyện</p></div><span class="online-count">4</span></div>
+                <div class="online-friends">
+                  <button class="online-person" data-chat="An Nhiên"><span class="avatar avatar-pink">AN<span class="online-dot"></span></span><span>An Nhiên</span></button>
+                  <button class="online-person" data-chat="Bảo Minh"><span class="avatar avatar-blue">BM<span class="online-dot"></span></span><span>Bảo Minh</span></button>
+                  <button class="online-person" data-chat="Gia Hân"><span class="avatar avatar-lime">GH<span class="online-dot"></span></span><span>Gia Hân</span></button>
+                  <button class="online-person" data-chat="Khánh Linh"><span class="avatar avatar-lilac">KL<span class="online-dot"></span></span><span>Khánh Linh</span></button>
+                </div>
+                <button class="link-button rail-link" data-view-link="friends">Xem tất cả bạn bè <span aria-hidden="true">→</span></button>
+              </section>
+
+              <section class="card suggestions-card">
+                <div class="card-heading"><div><h3>Có thể bạn sẽ thích</h3><p>Những người cùng sở thích</p></div><span class="heading-spark">✦</span></div>
+                <div class="suggestion-row"><span class="avatar avatar-orange">TA</span><div class="suggestion-copy"><strong>Thảo An</strong><span>Thích vẽ và cà phê</span></div><button class="add-friend" aria-label="Kết bạn với Thảo An" data-friend="Thảo An">＋</button></div>
+                <div class="suggestion-row"><span class="avatar avatar-green">QN</span><div class="suggestion-copy"><strong>Quốc Nam</strong><span>Âm nhạc, chạy bộ</span></div><button class="add-friend" aria-label="Kết bạn với Quốc Nam" data-friend="Quốc Nam">＋</button></div>
+                <button class="link-button rail-link" data-view-link="friends">Khám phá thêm <span aria-hidden="true">→</span></button>
+              </section>
+
+              <section class="meetup-mini">
+                <div class="meetup-mini-icon">☕</div><div><strong>Góc trò chuyện tuần này</strong><p>Thứ Sáu · 19:30 · Phòng Mây</p></div><button class="mini-arrow" data-open-meeting aria-label="Xem hội họp">→</button>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-friends" aria-labelledby="friendsHeading" hidden>
+          <div class="page-heading"><div><p class="eyebrow">GẶP GỠ NGƯỜI MỚI</p><h1 id="friendsHeading">Bạn bè & cộng đồng</h1><p class="lead">Kết nối với những người có cùng điều bạn quan tâm.</p></div><button class="button button-primary" id="discoverButton">✦ Khám phá bạn mới</button></div>
+          <div class="friend-tabs"><button class="friend-tab active">Tất cả <span>24</span></button><button class="friend-tab">Đang online <span>4</span></button><button class="friend-tab">Lời mời <span>2</span></button></div>
+          <div class="people-grid" id="peopleGrid"></div>
+        </section>
+
+        <section class="view" id="view-messages" aria-labelledby="messagesHeading" hidden>
+          <div class="page-heading compact"><div><p class="eyebrow">NÓI CHUYỆN THOẢI MÁI</p><h1 id="messagesHeading">Tin nhắn</h1></div><button class="button button-soft" id="newMessageButton">＋ Tin nhắn mới</button></div>
+          <div class="chat-layout card">
+            <aside class="chat-list-panel"><div class="chat-search"><span>⌕</span><input id="chatSearch" type="search" placeholder="Tìm cuộc trò chuyện"></div><div class="chat-list" id="chatList"></div></aside>
+            <section class="chat-panel" aria-label="Cuộc trò chuyện">
+              <div class="chat-header"><span class="avatar avatar-pink" id="chatAvatar">AN</span><div><strong id="chatName">An Nhiên</strong><span><i class="online-dot"></i> Đang online</span></div><div class="chat-actions"><button class="icon-button" data-call="An Nhiên" aria-label="Gọi video">◉</button><button class="icon-button" aria-label="Tùy chọn">···</button></div></div>
+              <div class="message-history" id="messageHistory" aria-live="polite"></div>
+              <form class="message-compose" id="messageForm"><button class="icon-button" type="button" aria-label="Thêm tệp">＋</button><input id="messageInput" type="text" placeholder="Viết tin nhắn..." autocomplete="off" aria-label="Nội dung tin nhắn"><button class="send-button" type="submit" aria-label="Gửi tin nhắn">➤</button></form>
+              <p class="demo-note">Bản xem trước: tin nhắn chỉ hiển thị trong phiên này.</p>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="view-calls" aria-labelledby="callsHeading" hidden>
+          <div class="page-heading"><div><p class="eyebrow">KẾT NỐI TRỰC TIẾP</p><h1 id="callsHeading">Cuộc gọi</h1><p class="lead">Một cuộc gọi video có thể làm ngày hôm nay vui hơn.</p></div><button class="button button-primary" data-call="An Nhiên">◉ Bắt đầu gọi</button></div>
+          <div class="call-feature card"><div class="call-illustration"><div class="call-orb orb-a">AN</div><div class="call-orb orb-b">BM</div><div class="call-line"></div><span class="call-star star-a">✦</span><span class="call-star star-b">✧</span></div><div class="call-feature-copy"><span class="pill pill-purple">GỌI NHÓM</span><h2>Gặp mặt dù ở xa</h2><p>Tạo một phòng gặp mặt và mời bạn bè tham gia khi mọi người sẵn sàng.</p><button class="button button-primary" data-open-meeting>＋ Tạo phòng họp</button></div></div>
+          <div class="section-heading"><div><p class="eyebrow">GẦN ĐÂY</p><h2>Cuộc gọi trước đó</h2></div></div>
+          <div class="call-history card"><div class="history-row"><span class="avatar avatar-blue">BM</span><div><strong>Bảo Minh</strong><span>Hôm qua, 20:14 · 18 phút</span></div><span class="call-type">Video</span><button class="icon-button" data-call="Bảo Minh" aria-label="Gọi lại Bảo Minh">↗</button></div><div class="history-row"><span class="avatar avatar-lime">GH</span><div><strong>Gia Hân</strong><span>Thứ Bảy, 16:02 · 32 phút</span></div><span class="call-type">Video nhóm</span><button class="icon-button" data-call="Gia Hân" aria-label="Gọi lại Gia Hân">↗</button></div></div>
+          <p class="prototype-call-note">Giao diện cuộc gọi trong bản này là bản mô phỏng; để gọi video thật cần máy chủ kết nối và dịch vụ truyền hình ảnh, âm thanh.</p>
+        </section>
+
+        <section class="view" id="view-meetings" aria-labelledby="meetingsHeading" hidden>
+          <div class="page-heading"><div><p class="eyebrow">HẸN NHAU TRÒ CHUYỆN</p><h1 id="meetingsHeading">Hội họp</h1><p class="lead">Tạo buổi gặp, gửi lời mời và cùng tham gia.</p></div><button class="button button-primary" data-open-meeting>＋ Tạo hội họp</button></div>
+          <div class="meeting-banner"><div class="meeting-banner-art" aria-hidden="true"><div class="banner-circle c1"></div><div class="banner-circle c2"></div><div class="banner-spark">✦</div></div><div><span class="eyebrow">CÙNG NHAU LÊN LỊCH</span><h2>Cuộc gặp đáng mong chờ</h2><p>Chọn thời gian, mời mọi người và để cuộc trò chuyện bắt đầu.</p></div><button class="button button-white" data-open-meeting>Tạo lịch hẹn <span aria-hidden="true">→</span></button></div>
+          <div class="meeting-list-heading"><h2>Sắp diễn ra</h2><div class="calendar-switch"><button class="calendar-arrow" aria-label="Tháng trước">‹</button><span>Tháng 12, 2026</span><button class="calendar-arrow" aria-label="Tháng sau">›</button></div></div>
+          <div class="meetings-list" id="meetingsList"></div>
+        </section>
+
+        <section class="view" id="view-news" aria-labelledby="newsHeading" hidden>
+          <div class="page-heading"><div><p class="eyebrow">CHIA SẺ & LẮNG NGHE</p><h1 id="newsHeading">Bản tin</h1><p class="lead">Theo dõi câu chuyện của cộng đồng và bạn bè.</p></div><button class="button button-soft" id="focusComposer">✎ Viết bản tin</button></div>
+          <div class="news-layout"><div class="news-main"><div class="segmented news-segmented" role="group" aria-label="Đối tượng bản tin"><button class="segment active" data-feed-scope="public">Chung <span>◉</span></button><button class="segment" data-feed-scope="friends">Riêng tư <span>♧</span></button></div><div id="newsFeed" class="post-list"></div></div><aside class="news-info card"><div class="news-info-icon">✦</div><h3>Một không gian tử tế</h3><p>Chia sẻ điều tích cực, tôn trọng quyền riêng tư và chỉ đăng nội dung bạn muốn bạn bè nhìn thấy.</p><button class="text-button" id="guidelinesButton">Xem nguyên tắc cộng đồng <span aria-hidden="true">↗</span></button><div class="privacy-divider"></div><div class="privacy-stat"><span>◉</span><div><strong>Bản tin chung</strong><small>Mọi người đều có thể xem</small></div></div><div class="privacy-stat"><span>♧</span><div><strong>Bản tin riêng tư</strong><small>Chỉ bạn bè của bạn xem</small></div></div></aside></div>
+        </section>
+
+        <footer class="site-footer"><span>Gần nhau<span class="brand-period">.</span> · Bản xem trước giao diện</span><button id="footerGuidelines">Nguyên tắc cộng đồng</button></footer>
+      </div>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Điều hướng trên điện thoại">
+    <button class="mobile-nav-item active" data-view="home"><span>⌂</span>Trang chủ</button>
+    <button class="mobile-nav-item" data-view="friends"><span>♧</span>Bạn bè</button>
+    <button class="mobile-nav-item" data-view="messages"><span>▤</span>Tin nhắn</button>
+    <button class="mobile-nav-item" data-view="meetings"><span>▦</span>Hội họp</button>
+    <button class="mobile-nav-item" data-view="news"><span>◷</span>Bản tin</button>
+  </nav>
+
+  <dialog class="modal" id="signupDialog" aria-labelledby="signupTitle">
+    <form class="modal-card" id="signupForm">
+      <button class="modal-close" type="button" data-close-dialog aria-label="Đóng">×</button>
+      <span class="modal-symbol">✦</span><p class="eyebrow">BẮT ĐẦU KẾT NỐI</p><h2 id="signupTitle">Tạo hồ sơ của bạn</h2><p class="modal-lead">Chọn tên hiển thị để tham gia bản xem trước.</p>
+      <label class="field-label" for="displayName">Tên hiển thị</label><input class="text-field" id="displayName" name="displayName" minlength="2" maxlength="24" required placeholder="Ví dụ: Minh Anh" autocomplete="nickname">
+      <p class="field-help">Bản demo chỉ lưu tên hiển thị trong phiên trình duyệt này. Không nhập mật khẩu hay thông tin nhạy cảm.</p>
+      <button class="button button-primary full-width" type="submit">Tham gia Gần nhau <span aria-hidden="true">→</span></button>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="meetingDialog" aria-labelledby="meetingDialogTitle">
+    <form class="modal-card" id="meetingForm">
+      <button class="modal-close" type="button" data-close-dialog aria-label="Đóng">×</button>
+      <span class="modal-symbol modal-symbol-green">▦</span><p class="eyebrow">HẸN NHAU GẶP MẶT</p><h2 id="meetingDialogTitle">Tạo hội họp</h2><p class="modal-lead">Lên lịch cho buổi trò chuyện tiếp theo.</p>
+      <label class="field-label" for="meetingTitle">Tên buổi gặp</label><input class="text-field" id="meetingTitle" name="title" required maxlength="60" placeholder="Ví dụ: Tán gẫu cuối tuần">
+      <div class="field-row"><div><label class="field-label" for="meetingDate">Ngày</label><input class="text-field" id="meetingDate" name="date" type="date" required></div><div><label class="field-label" for="meetingTime">Giờ</label><input class="text-field" id="meetingTime" name="time" type="time" required value="19:30"></div></div>
+      <label class="field-label" for="meetingVisibility">Ai có thể tham gia?</label><select class="text-field" id="meetingVisibility"><option>Bạn bè được mời</option><option>Nhóm bạn của tôi</option></select>
+      <button class="button button-primary full-width" type="submit">Tạo buổi gặp</button>
+    </form>
+  </dialog>
+
+  <dialog class="modal call-modal" id="callDialog" aria-labelledby="callTitle">
+    <div class="modal-card call-modal-card">
+      <button class="modal-close" type="button" data-close-dialog aria-label="Đóng">×</button>
+      <div class="call-preview"><div class="call-preview-avatar" id="callAvatar">AN</div><span class="call-pulse"></span></div>
+      <span class="pill pill-purple">BẢN MÔ PHỎNG</span><h2 id="callTitle">Đang gọi An Nhiên</h2><p class="modal-lead">Giao diện cuộc gọi đã mở. Kết nối với người khác chưa được bật trong bản xem trước này.</p>
+      <div class="call-control-row"><button class="call-control" id="micButton" aria-pressed="false"><span>♬</span><small>Bật mic</small></button><button class="call-control" id="cameraButton" aria-pressed="false"><span>▣</span><small>Bật camera</small></button><button class="call-control call-end" id="endCallButton"><span>☎</span><small>Kết thúc</small></button></div>
+      <p class="field-help" id="callStatus">Mic và camera chưa được truy cập.</p>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="infoDialog" aria-labelledby="infoTitle">
+    <div class="modal-card info-modal-card"><button class="modal-close" type="button" data-close-dialog aria-label="Đóng">×</button><span class="modal-symbol">♡</span><p class="eyebrow">CÙNG TẠO CỘNG ĐỒNG AN TOÀN</p><h2 id="infoTitle">Nguyên tắc cộng đồng</h2><ul class="guideline-list"><li><span>01</span><div><strong>Tôn trọng mọi người</strong><p>Giao tiếp lịch sự, không quấy rối hoặc gây áp lực.</p></div></li><li><span>02</span><div><strong>Bảo vệ thông tin riêng tư</strong><p>Không chia sẻ địa chỉ, mật khẩu hay thông tin nhạy cảm.</p></div></li><li><span>03</span><div><strong>Báo cáo điều khiến bạn không thoải mái</strong><p>Trong sản phẩm thật cần có đội ngũ kiểm duyệt và công cụ báo cáo.</p></div></li></ul><button class="button button-soft full-width" data-close-dialog>Đã hiểu</button></div>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
+
