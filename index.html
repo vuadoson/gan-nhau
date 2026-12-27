@@ -105,6 +105,13 @@
                 <div class="avatar avatar-self" id="composerAvatar">?</div>
                 <div class="composer-main">
                   <textarea id="postText" rows="2" placeholder="Bạn muốn chia sẻ điều gì?" aria-label="Nội dung bản tin"></textarea>
+                  <div class="composer-tools">
+                    <label class="composer-tool" for="mediaInput"><span aria-hidden="true">▧</span> Ảnh hoặc video</label>
+                    <input id="mediaInput" type="file" accept="image/*,video/*" hidden>
+                    <button class="composer-tool composer-tool-live" id="startLiveButton" type="button"><span aria-hidden="true">●</span> Phát trực tiếp</button>
+                    <span class="composer-note">Ảnh/video chỉ xem trong phiên này</span>
+                  </div>
+                  <div class="media-preview" id="mediaPreview" hidden aria-live="polite"></div>
                   <div class="composer-footer">
                     <label class="visibility-select"><span aria-hidden="true">◉</span><select id="postVisibility" aria-label="Đối tượng xem"><option value="public">Mọi người</option><option value="friends">Bạn bè</option></select><span aria-hidden="true">⌄</span></label>
                     <button class="button button-primary button-small" id="publishPost">Đăng bản tin</button>
@@ -233,6 +240,21 @@
 
   <dialog class="modal" id="infoDialog" aria-labelledby="infoTitle">
     <div class="modal-card info-modal-card"><button class="modal-close" type="button" data-close-dialog aria-label="Đóng">×</button><span class="modal-symbol">♡</span><p class="eyebrow">CÙNG TẠO CỘNG ĐỒNG AN TOÀN</p><h2 id="infoTitle">Nguyên tắc cộng đồng</h2><ul class="guideline-list"><li><span>01</span><div><strong>Tôn trọng mọi người</strong><p>Giao tiếp lịch sự, không quấy rối hoặc gây áp lực.</p></div></li><li><span>02</span><div><strong>Bảo vệ thông tin riêng tư</strong><p>Không chia sẻ địa chỉ, mật khẩu hay thông tin nhạy cảm.</p></div></li><li><span>03</span><div><strong>Báo cáo điều khiến bạn không thoải mái</strong><p>Trong sản phẩm thật cần có đội ngũ kiểm duyệt và công cụ báo cáo.</p></div></li></ul><button class="button button-soft full-width" data-close-dialog>Đã hiểu</button></div>
+  </dialog>
+
+  <dialog class="modal" id="liveDialog" aria-labelledby="liveDialogTitle">
+    <form class="modal-card" id="liveForm">
+      <button class="modal-close" type="button" data-close-dialog aria-label="Đóng">×</button>
+      <span class="modal-symbol modal-symbol-live" aria-hidden="true">●</span>
+      <p class="eyebrow">BẢN THỬ NGHIỆM</p>
+      <h2 id="liveDialogTitle">Phát trực tiếp</h2>
+      <p class="modal-lead">Tạo một thẻ phát trực tiếp mẫu trong bản tin.</p>
+      <div class="live-demo-notice"><strong>Chưa truyền video hoặc âm thanh.</strong><span>Trang demo không kết nối người phát với người xem và không truy cập camera hay micro.</span></div>
+      <label class="field-label" for="liveTitle">Chủ đề buổi phát</label>
+      <input class="text-field" id="liveTitle" maxlength="80" required placeholder="Ví dụ: Chia sẻ tranh mới">
+      <p class="field-help">Thẻ mẫu chỉ tồn tại trong phiên trình duyệt này. Phát trực tiếp thật cần máy chủ truyền tải, quyền riêng tư và công cụ kiểm duyệt.</p>
+      <button class="button button-primary full-width" type="submit">Đăng thẻ phát trực tiếp mẫu</button>
+    </form>
   </dialog>
 
   <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
